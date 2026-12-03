@@ -1,4 +1,6 @@
 // saiko · mono · batteries
+import { run } from "uebersicht";
+
 export const command = `
 pmset -g batt | grep -Eo '[0-9]+%' | head -1 | tr -d '%'
 ps -A -o %cpu= | awk -v n=$(sysctl -n hw.ncpu) '{s+=$1} END {v=s/n; if (v>100) v=100; printf "%.0f\\n", v}'
@@ -9,16 +11,16 @@ export const refreshFrequency = 5000;
 export const className = `top: 252px; left: 388px;`;
 
 const css = `
-  .mb { width: 172px; height: 172px; box-sizing: border-box; padding: 15px; display: grid; grid-template-columns: 1fr 1fr; place-items: center;
+  .mb { cursor: pointer; width: 172px; height: 172px; box-sizing: border-box; padding: 15px; display: grid; grid-template-columns: 1fr 1fr; place-items: center;
     border-radius: 28px; background: rgba(14,14,14,.74); border: 1px solid rgba(255,255,255,.13);
     box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.45);
-    -webkit-backdrop-filter: blur(24px); font-family: -apple-system, sans-serif; }
+    font-family: -apple-system, sans-serif; }
 `;
 
 export const render = ({ output }) => {
   const v = (output || "").trim().split("\n");
   return (
-    <div className="mb">
+    <div className="mb" onClick={() => run("open -a 'Activity Monitor'")}>
       <style>{css}</style>
       {["bat", "cpu", "ram", "ssd"].map((name, i) => {
         const p = Math.max(0, Math.min(100, +v[i] || 0)), c = 2 * Math.PI * 27;

@@ -99,6 +99,11 @@ elif [ "$CUR" = mono ]; then
   killall Dock WindowManager 2>/dev/null
 fi
 
+# ── кто кэширует значки приложений - перезапускаем ──
+if [ "$T" = mono ] || [ "$CUR" = mono ]; then
+  for a in Raycast AltTab; do pgrep -xq "$a" || continue; killall "$a"; sleep 1; open -g -a "$a"; done
+fi
+
 # ── курсор: чёрный в mono, при выходе возвращаем night (Mousecape) ──
 if [ "$T" = mono ] || [ "$CUR" = mono ]; then
   MC=/Applications/Mousecape.app/Contents/MacOS/mousecloak
