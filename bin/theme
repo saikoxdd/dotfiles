@@ -1,6 +1,6 @@
 #!/bin/bash
 # theme - переключатель тем рабочего стола
-#   theme night | calm | toggle | status
+#   theme night | calm | mono | toggle | status
 set -u
 SRC="${BASH_SOURCE[0]}"; [ -L "$SRC" ] && SRC="$(readlink "$SRC")"
 D="$(cd "$(dirname "$SRC")/.." && pwd)"          # корень dotfiles
@@ -11,15 +11,17 @@ T="${1:-status}"
 case "$T" in
   status) echo "current: $CUR"; exit 0;;
   toggle) if [ "$CUR" = night ]; then T=calm; else T=night; fi;;
-  night|calm) ;;
-  *) echo "usage: theme night|calm|toggle|status"; exit 1;;
+  night|calm|mono) ;;
+  *) echo "usage: theme night|calm|mono|toggle|status"; exit 1;;
 esac
 
 # ── файл со своей копией на каждую тему (правки не теряются) ──
-# swap FILE KEY PERL_EXPR: calm создаётся из night по perl-замене при первом переключении
+# swap FILE KEY PERL_EXPR: копия темы создаётся из night по perl-замене при первом переключении
 swap() {
   local f="$1" key="$2" expr="$3"
   [ -f "$f" ] || return 0
+  # после install.sh это симлинк в репо - подменяем копией, чтобы тема не переписывала файл репозитория
+  [ -L "$f" ] && { cat "$f" > "$f.tmp" && mv -f "$f.tmp" "$f"; }
   cp -f "$f" "$ST/$key.$CUR"
   if [ -f "$ST/$key.$T" ]; then cp -f "$ST/$key.$T" "$f"
   elif [ "$T" != night ] && [ -f "$ST/$key.night" ]; then perl -pe "$expr" "$ST/$key.night" > "$f"
@@ -47,7 +49,7 @@ osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' 2>/dev/null 
 for G in "$HOME/.config/ghostty" "$HOME/Library/Application Support/com.mitchellh.ghostty"; do
   [ -f "$G/config" ] || continue
   mkdir -p "$G/themes"
-  [ -f "$D/themes/calm/ghostty-saiko-calm" ] && cp -f "$D/themes/calm/ghostty-saiko-calm" "$G/themes/saiko-calm"
+  for t in calm mono; do [ -f "$D/themes/$t/ghostty-saiko-$t" ] && cp -f "$D/themes/$t/ghostty-saiko-$t" "$G/themes/saiko-$t"; done
   [ -f "$D/ghostty/themes/saiko-night" ] && cp -f "$D/ghostty/themes/saiko-night" "$G/themes/saiko-night"
   if grep -qE '^[[:space:]]*theme[[:space:]]*=' "$G/config"; then
     perl -i -pe "s/^\s*theme\s*=.*/theme = saiko-$T/" "$G/config"
@@ -56,6 +58,9 @@ done
 pkill -USR2 -x ghostty 2>/dev/null || true       # перечитать конфиг в открытых окнах
 
 # ── Starship: перекраска палитры ──
+if [ "$T" = mono ]; then   # все hex → серый той же яркости
+  swap "$HOME/.config/starship.toml" starship 's/#([0-9a-f]{6})\b/my @c=map { hex } unpack("(A2)3",$1); sprintf("#%s", sprintf("%02x",.299*$c[0]+.587*$c[1]+.114*$c[2]) x 3)/gie'
+else
 swap "$HOME/.config/starship.toml" starship '
   s/#c4b5fd/#6f8a91/gi; s/#ff4d6d/#e8b76a/gi; s/#8b6fd1/#5d7479/gi; s/#b7a9e6/#9fb2b7/gi;
   s/#efeaff/#d7e2e4/gi; s/#e4dcff/#d7e2e4/gi; s/#3b2f63/#24343a/gi; s/#(ff7a93|ff8fa5)/#ec9a8c/gi; s/#9aa5ff/#7fa0a6/gi;
@@ -65,20 +70,42 @@ swap "$HOME/.config/starship.toml" starship '
     overlay0=>"5d7479",surface2=>"3a4e54",surface1=>"24343a",surface0=>"1b2a2e",base=>"0b100f",mantle=>"0e1514",crust=>"0b100f")}
   $s = /^\[palettes\.saiko\]/ ? 1 : /^\[/ ? 0 : $s;
   s/"#[0-9a-f]{6}"/"#$C{$k}"/i if $s && /^(\w+)\s*=/ && ($k=$1) && exists $C{$k};'
+fi
 
-# ── AeroSpace: зазоры 14px в calm ──
+# ── AeroSpace: зазоры 14px в calm и mono ──
 if [ -f "$HOME/.aerospace.toml" ]; then
   swap "$HOME/.aerospace.toml" aerospace 's/^(\s*gaps\.(?:inner\.(?:horizontal|vertical)|outer\.(?:left|right|top|bottom))\s*=\s*)\d+/${1}14/'
   aerospace reload-config 2>/dev/null || true
 fi
 
 # ── акцент macOS (применяется в новых окнах) ──
-if [ "$T" = calm ]; then
-  defaults write -g AppleAccentColor -int 2
-  defaults write -g AppleHighlightColor "1.000000 0.937255 0.690196 Yellow"
-else
-  defaults write -g AppleAccentColor -int 5
-  defaults write -g AppleHighlightColor "0.968627 0.831373 1.000000 Purple"
+case "$T" in
+  calm)  A=2;  H="1.000000 0.937255 0.690196 Yellow";;
+  mono)  A=-1; H="0.847059 0.847059 0.862745 Graphite";;
+  *)     A=5;  H="0.968627 0.831373 1.000000 Purple";;
+esac
+defaults write -g AppleAccentColor -int "$A"
+defaults write -g AppleHighlightColor "$H"
+# без этих уведомлений открытые приложения (Finder и др.) держат старый акцент
+osascript -l JavaScript -e 'ObjC.import("Foundation"); ["AppleColorPreferencesChangedNotification","AppleAquaColorVariantChanged"].forEach(n => $.NSDistributedNotificationCenter.defaultCenter.postNotificationNameObjectUserInfoDeliverImmediately(n, $(), $(), true))' >/dev/null 2>&1 || true
+
+# ── стиль иконок и виджетов: Clear в mono, потом возвращаем прежний ──
+if [ "$T" = mono ]; then
+  [ "$CUR" = mono ] || defaults read -g AppleIconAppearanceTheme > "$ST/icons.prev" 2>/dev/null || rm -f "$ST/icons.prev"
+  defaults write -g AppleIconAppearanceTheme ClearDark; killall Dock WindowManager 2>/dev/null
+elif [ "$CUR" = mono ]; then
+  if [ -s "$ST/icons.prev" ]; then defaults write -g AppleIconAppearanceTheme "$(cat "$ST/icons.prev")"
+  else defaults delete -g AppleIconAppearanceTheme 2>/dev/null; fi
+  killall Dock WindowManager 2>/dev/null
+fi
+
+# ── курсор: чёрный в mono, при выходе возвращаем night (Mousecape) ──
+if [ "$T" = mono ] || [ "$CUR" = mono ]; then
+  MC=/Applications/Mousecape.app/Contents/MacOS/mousecloak
+  if [ "$T" = mono ]; then C=mono-68; else C=night-68; fi
+  L="$HOME/Library/Application Support/Mousecape/capes"; mkdir -p "$L"; cp -f "$D/cursors/$C.cape" "$L/com.saiko.$C.cape"
+  if [ -x "$MC" ]; then "$MC" --apply "$L/com.saiko.$C.cape" >/dev/null 2>&1 || echo "  ! курсор не применился"
+  else echo "  ! курсор: поставь Mousecape (см. README)"; fi
 fi
 
 echo "$T" > "$ST/current"

@@ -36,3 +36,6 @@ echo "Осталось руками (см. README):"
 echo "  • Mousecape → File → Import Cape → cursors/night-68.cape → Apply"
 echo "  • Login Items: Übersicht, AltTab, Raycast, Shottr"
 echo "  • Appearance → Icon & widget style"
+
+# bash install.sh mono - поставить всё и сразу включить тему
+if [ -n "${1:-}" ]; then bash bin/theme "$1"; fi
