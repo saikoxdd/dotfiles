@@ -91,15 +91,31 @@ osascript -l JavaScript -e 'ObjC.import("Foundation"); ["AppleColorPreferencesCh
 # ── стиль иконок и виджетов: Clear в mono, потом возвращаем прежний ──
 if [ "$T" = mono ]; then
   [ "$CUR" = mono ] || defaults read -g AppleIconAppearanceTheme > "$ST/icons.prev" 2>/dev/null || rm -f "$ST/icons.prev"
-  defaults write -g AppleIconAppearanceTheme ClearDark; killall Dock WindowManager 2>/dev/null
+  defaults write -g AppleIconAppearanceTheme ClearDark
 elif [ "$CUR" = mono ]; then
   if [ -s "$ST/icons.prev" ]; then defaults write -g AppleIconAppearanceTheme "$(cat "$ST/icons.prev")"
   else defaults delete -g AppleIconAppearanceTheme 2>/dev/null; fi
-  killall Dock WindowManager 2>/dev/null
 fi
 
-# ── кто кэширует значки приложений - перезапускаем ──
-if [ "$T" = mono ] || [ "$CUR" = mono ]; then
+# ── цвет папок: Tahoe берёт его из custom tint; свой ночной запоминаем до первой перезаписи ──
+if [ "$CUR" = night ] || [ ! -f "$ST/tint.night" ]; then
+  defaults read -g AppleIconAppearanceCustomTintColor > "$ST/tint.night" 2>/dev/null || echo "0.610644 0.475000 1.000000 0.940000" > "$ST/tint.night"
+  defaults read -g AppleIconAppearanceTintColor > "$ST/tintname.night" 2>/dev/null || echo Other > "$ST/tintname.night"
+fi
+case "$T" in
+  calm) TN=Other; TC="0.435294 0.541176 0.568627 0.940000";;   # #6f8a91
+  mono) TN=Other; TC="0.420000 0.420000 0.420000 0.940000";;
+  *)    TN="$(cat "$ST/tintname.night")"; TC="$(cat "$ST/tint.night")";;
+esac
+defaults write -g AppleIconAppearanceTintColor "$TN"
+defaults write -g AppleIconAppearanceCustomTintColor "$TC"
+
+# ── кто держит старые значки - перезапускаем ──
+if [ "$T" != "$CUR" ]; then
+  killall Dock WindowManager 2>/dev/null
+  # Finder просим выйти вежливо: во время копирования файлов он откажется, а не оборвёт его
+  if osascript -e 'tell application "Finder" to quit' >/dev/null 2>&1; then sleep 1; open -g -a Finder
+  else echo "  ! Finder не перезапущен: цвет папок обновится после его перезапуска"; fi
   for a in Raycast AltTab; do pgrep -xq "$a" || continue; killall "$a"; sleep 1; open -g -a "$a"; done
 fi
 
