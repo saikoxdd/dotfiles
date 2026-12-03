@@ -30,7 +30,7 @@ swap() {
 
 # ── обои ──
 mkdir -p "$HOME/Pictures/Wallpapers"
-if [ "$T" = night ]; then WP="$D/wallpapers/saiko-night.png"; else WP="$D/themes/$T/wallpaper.png"; fi
+WP="$D/themes/$T/wallpaper.png"
 if [ -f "$WP" ]; then
   cp -f "$WP" "$HOME/Pictures/Wallpapers/saiko-$T.png"
   P="$HOME/Pictures/Wallpapers/saiko-$T.png"
@@ -41,7 +41,7 @@ fi
 # ── виджеты Übersicht (чистим только свои: первая строка "// saiko") ──
 W="$HOME/Library/Application Support/Übersicht/widgets"; mkdir -p "$W"
 for f in "$W"/*.jsx; do [ -f "$f" ] && head -1 "$f" | grep -q '^// saiko' && rm -f "$f"; done
-if [ "$T" = night ]; then WS="$D/ubersicht/widgets"; else WS="$D/themes/$T/widgets"; fi
+WS="$D/themes/$T/widgets"
 cp -f "$WS"/*.jsx "$W/" 2>/dev/null
 osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' 2>/dev/null || true
 
@@ -49,8 +49,7 @@ osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' 2>/dev/null 
 for G in "$HOME/.config/ghostty" "$HOME/Library/Application Support/com.mitchellh.ghostty"; do
   [ -f "$G/config" ] || continue
   mkdir -p "$G/themes"
-  for t in calm mono; do [ -f "$D/themes/$t/ghostty-saiko-$t" ] && cp -f "$D/themes/$t/ghostty-saiko-$t" "$G/themes/saiko-$t"; done
-  [ -f "$D/ghostty/themes/saiko-night" ] && cp -f "$D/ghostty/themes/saiko-night" "$G/themes/saiko-night"
+  for t in night calm mono; do [ -f "$D/themes/$t/ghostty-saiko-$t" ] && cp -f "$D/themes/$t/ghostty-saiko-$t" "$G/themes/saiko-$t"; done
   if grep -qE '^[[:space:]]*theme[[:space:]]*=' "$G/config"; then
     perl -i -pe "s/^\s*theme\s*=.*/theme = saiko-$T/" "$G/config"
   else echo "theme = saiko-$T" >> "$G/config"; fi
@@ -108,7 +107,7 @@ fi
 if [ "$T" = mono ] || [ "$CUR" = mono ]; then
   MC=/Applications/Mousecape.app/Contents/MacOS/mousecloak
   if [ "$T" = mono ]; then C=mono-68; else C=night-68; fi
-  L="$HOME/Library/Application Support/Mousecape/capes"; mkdir -p "$L"; cp -f "$D/cursors/$C.cape" "$L/com.saiko.$C.cape"
+  L="$HOME/Library/Application Support/Mousecape/capes"; mkdir -p "$L"; cp -f "$D/themes/${C%-68}/$C.cape" "$L/com.saiko.$C.cape"
   if [ -x "$MC" ]; then "$MC" --apply "$L/com.saiko.$C.cape" >/dev/null 2>&1 || echo "  ! курсор не применился"
   else echo "  ! курсор: поставь Mousecape (см. README)"; fi
 fi

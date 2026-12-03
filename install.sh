@@ -13,7 +13,9 @@ link() { mkdir -p "$(dirname "$2")"
 
 echo "✦ конфиги"
 link "$D/ghostty/config"         ~/.config/ghostty/config
-link "$D/ghostty/themes"         ~/.config/ghostty/themes
+[ -L ~/.config/ghostty/themes ] && rm ~/.config/ghostty/themes   # старый симлинк на ghostty/themes
+mkdir -p ~/.config/ghostty/themes
+for t in night calm mono; do cp -f "themes/$t/ghostty-saiko-$t" ~/.config/ghostty/themes/saiko-$t; done
 link "$D/starship/starship.toml" ~/.config/starship.toml
 link "$D/zsh/.zshrc"             ~/.zshrc
 [ -f aerospace/.aerospace.toml ] && link "$D/aerospace/.aerospace.toml" ~/.aerospace.toml
@@ -22,10 +24,10 @@ ln -sfn "$D/bin/theme" /opt/homebrew/bin/theme && echo "  ↳ theme"
 
 echo "✦ виджеты Übersicht"
 W="$HOME/Library/Application Support/Übersicht/widgets"; mkdir -p "$W"
-cp -f ubersicht/widgets/*.jsx "$W/"
+cp -f themes/night/widgets/*.jsx "$W/"
 
 echo "✦ обои"
-mkdir -p ~/Pictures/Wallpapers && cp -f wallpapers/*.png ~/Pictures/Wallpapers/
+mkdir -p ~/Pictures/Wallpapers && cp -f themes/night/wallpaper.png ~/Pictures/Wallpapers/saiko-night.png
 osascript -e "tell application \"System Events\" to tell every desktop to set picture to \"$HOME/Pictures/Wallpapers/saiko-night.png\"" || true
 
 echo "✦ настройки macOS"
@@ -33,7 +35,7 @@ bash macos/defaults.sh
 
 echo
 echo "Осталось руками (см. README):"
-echo "  • Mousecape → File → Import Cape → cursors/night-68.cape → Apply"
+echo "  • Mousecape → File → Import Cape → themes/night/night-68.cape → Apply"
 echo "  • Login Items: Übersicht, AltTab, Raycast, Shottr"
 echo "  • Appearance → Icon & widget style"
 

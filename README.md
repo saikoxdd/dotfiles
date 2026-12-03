@@ -7,15 +7,14 @@
 
 | | |
 |---|---|
-| **ghostty/** | конфиг и тема `saiko-night` (фон `#0b0a1a`, лаванда `#c4b5fd`, акцент `#ff4d6d`) |
+| **ghostty/** | общий конфиг Ghostty |
 | **starship/** | powerline-промпт с палитрой от розового к лавандовому |
 | **zsh/** | `.zshrc`: autosuggestions, syntax highlighting, zoxide, atuin, eza, bat |
-| **ubersicht/** | виджеты стола: часы, календарь, кольца системы, терминал, звёзды и сакура |
-| **wallpapers/** | обои 2880×1800 |
-| **cursors/** | набор курсоров `night` для Mousecape |
 | **icons/** | иконки TypeSpeed и Files |
 | **macos/** | системные настройки через `defaults` |
-| **themes/calm/** | вторая тема «calm»: обои, тема Ghostty, виджеты |
+| **themes/night/** | ночь: лаванда `#c4b5fd` и акцент `#ff4d6d`, обои, виджеты стола, тема Ghostty, курсор `night-68` |
+| **themes/calm/** | тихая тема: обои, виджеты, тема Ghostty |
+| **themes/mono/** | чёрно-белая: обои, виджеты, тема Ghostty, курсор `mono-68` |
 | **bin/theme** | переключатель тем `theme night \| calm \| mono \| toggle \| status` |
 | **ios/** | `night.js` - виджеты Scriptable для айфона (reminders, calendar, status, terminal) |
 
@@ -44,7 +43,7 @@ cd ~/dotfiles && bash install.sh          # или: bash install.sh mono
 
 ### ✦ руками
 
-- **курсор**: [Mousecape (Tahoe fork)](https://github.com/AdamWawrzynkowskiGF/Mousecape-TahoeSupport/releases) → File → Import Cape → `cursors/night-68.cape` → Apply → Install Helper Tool
+- **курсор**: [Mousecape (Tahoe fork)](https://github.com/AdamWawrzynkowskiGF/Mousecape-TahoeSupport/releases) → File → Import Cape → `themes/night/night-68.cape` → Apply → Install Helper Tool
 - **автозапуск**: System Settings → General → Login Items → Übersicht, AltTab, Raycast, Shottr
 - **иконки**: System Settings → Appearance → Icon & widget style
 - **Ghostty в App Management** нужен только для смены иконок через `fileicon`
