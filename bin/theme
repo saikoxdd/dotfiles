@@ -112,11 +112,16 @@ defaults write -g AppleIconAppearanceCustomTintColor "$TC"
 
 # ── кто держит старые значки - перезапускаем ──
 if [ "$T" != "$CUR" ]; then
-  killall Dock WindowManager 2>/dev/null
+  killall Dock WindowManager NotificationCenter chronod 2>/dev/null   # последние два - Notification Centre и его виджеты
   # Finder просим выйти вежливо: во время копирования файлов он откажется, а не оборвёт его
   if osascript -e 'tell application "Finder" to quit' >/dev/null 2>&1; then sleep 1; open -g -a Finder
   else echo "  ! Finder не перезапущен: цвет папок обновится после его перезапуска"; fi
-  for a in Raycast AltTab; do pgrep -xq "$a" || continue; killall "$a"; sleep 1; open -g -a "$a"; done
+  # Boring Notch игнорирует killall, поэтому сначала обычный выход
+  for a in Raycast AltTab "Boring Notch"; do
+    pgrep -xq "$a" || continue
+    osascript -e "tell application \"$a\" to quit" >/dev/null 2>&1 || killall "$a"
+    sleep 2; open -g -a "$a"
+  done
 fi
 
 # ── курсор: чёрный в mono, при выходе возвращаем night (Mousecape) ──
