@@ -16,17 +16,17 @@
 | **icons/** | иконки TypeSpeed и Files |
 | **macos/** | системные настройки через `defaults` |
 | **themes/calm/** | вторая тема «calm»: обои, тема Ghostty, виджеты |
-| **bin/theme** | переключатель тем `theme night \| calm \| toggle \| status` |
+| **bin/theme** | переключатель тем `theme night \| calm \| mono \| toggle \| status` |
 | **ios/** | `night.js` - виджеты Scriptable для айфона (reminders, calendar, status, terminal) |
 
 <p align="center"><img src="docs/widgets.png" width="48%"> <img src="docs/cursors.png" width="48%"></p>
 
 ### ✦ темы
 
-Две темы: **night** (по умолчанию, ночное небо и лаванда) и **calm** (чернильный фон, один тёплый янтарный акцент `#e8b76a`, виджеты без карточек).
+Три темы: **night** (по умолчанию, ночное небо и лаванда), **calm** (чернильный фон, один тёплый янтарный акцент `#e8b76a`, виджеты без карточек) и **mono** (чёрно-белая: прозрачные иконки Clear, виджеты reminders / spotify / batteries, чёрный курсор `mono-68`).
 
 ```bash
-theme night | calm | toggle | status
+theme night | calm | mono | toggle | status
 ```
 
 Переключатель меняет обои, набор виджетов Übersicht (трогает только файлы с `// saiko` в первой строке), тему Ghostty, цвета Starship, зазоры AeroSpace (14px в calm) и системный акцент. Курсор и иконки в него не входят. Состояние хранится в `~/.config/theme`. Для обоев может понадобиться System Settings → Privacy & Security → Automation → System Events.
@@ -35,8 +35,10 @@ theme night | calm | toggle | status
 
 ```bash
 git clone https://github.com/saikoxdd/dotfiles ~/dotfiles
-cd ~/dotfiles && bash install.sh
+cd ~/dotfiles && bash install.sh          # или: bash install.sh mono
 ```
+
+Курсор требует Mousecape (см. ниже).
 
 Конфиги ставятся симлинками, так что правки в `~/.config` сразу попадают в репо. Старые файлы сохраняются рядом как `*.bak.<время>`.
 
