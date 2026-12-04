@@ -28,7 +28,7 @@
 theme night | calm | mono | toggle | status
 ```
 
-Переключатель меняет обои, набор виджетов Übersicht (трогает только файлы с `// saiko` в первой строке), тему Ghostty, цвета Starship, зазоры AeroSpace (14px в calm) и системный акцент. Курсор и иконки в него не входят. Состояние хранится в `~/.config/theme`. Для обоев может понадобиться System Settings → Privacy & Security → Automation → System Events.
+Переключатель меняет обои, набор виджетов Übersicht (трогает только файлы с `// saiko` в первой строке), тему Ghostty, цвета Starship, зазоры AeroSpace (14px в calm и mono), системный акцент и цвет папок. В mono ещё меняются стиль иконок на Clear и курсор. Состояние хранится в `~/.config/theme`. Для обоев может понадобиться System Settings → Privacy & Security → Automation → System Events.
 
 ### ✦ установка
 
