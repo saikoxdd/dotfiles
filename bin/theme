@@ -42,7 +42,7 @@ fi
 W="$HOME/Library/Application Support/Übersicht/widgets"; mkdir -p "$W"
 for f in "$W"/*.jsx; do [ -f "$f" ] && head -1 "$f" | grep -q '^// saiko' && rm -f "$f"; done
 WS="$D/themes/$T/widgets"
-cp -f "$WS"/*.jsx "$W/" 2>/dev/null
+cp -f "$WS"/*.jsx "$D"/themes/shared/*.jsx "$W/" 2>/dev/null   # shared - общие для всех тем (питомец)
 osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' 2>/dev/null || true
 
 # ── Ghostty ──
@@ -117,7 +117,7 @@ if [ "$T" != "$CUR" ]; then
   if osascript -e 'tell application "Finder" to quit' >/dev/null 2>&1; then sleep 1; open -g -a Finder
   else echo "  ! Finder не перезапущен: цвет папок обновится после его перезапуска"; fi
   # Boring Notch игнорирует killall, поэтому сначала обычный выход
-  for a in Raycast AltTab "Boring Notch"; do
+  for a in Raycast "Boring Notch"; do
     pgrep -xq "$a" || continue
     osascript -e "tell application \"$a\" to quit" >/dev/null 2>&1 || killall "$a"
     sleep 2; open -g -a "$a"

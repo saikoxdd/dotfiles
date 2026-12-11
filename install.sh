@@ -24,7 +24,7 @@ ln -sfn "$D/bin/theme" /opt/homebrew/bin/theme && echo "  ↳ theme"
 
 echo "✦ виджеты Übersicht"
 W="$HOME/Library/Application Support/Übersicht/widgets"; mkdir -p "$W"
-cp -f themes/night/widgets/*.jsx "$W/"
+cp -f themes/night/widgets/*.jsx themes/shared/*.jsx "$W/"
 
 echo "✦ обои"
 mkdir -p ~/Pictures/Wallpapers && cp -f themes/night/wallpaper.png ~/Pictures/Wallpapers/saiko-night.png
@@ -36,7 +36,7 @@ bash macos/defaults.sh
 echo
 echo "Осталось руками (см. README):"
 echo "  • Mousecape → File → Import Cape → themes/night/night-68.cape → Apply"
-echo "  • Login Items: Übersicht, AltTab, Raycast, Shottr"
+echo "  • Login Items: Übersicht, Raycast"
 echo "  • Appearance → Icon & widget style"
 
 # bash install.sh mono - поставить всё и сразу включить тему

@@ -16,6 +16,7 @@ cp ~/.zshrc zsh/.zshrc
 [ -f ~/.aerospace.toml ] && mkdir -p aerospace && cp ~/.aerospace.toml aerospace/.aerospace.toml
 W="$HOME/Library/Application Support/Übersicht/widgets"
 [ -d "$W" ] && cp "$W"/*.jsx themes/night/widgets/ 2>/dev/null || true
+for f in themes/shared/*.jsx; do rm -f "themes/night/widgets/${f##*/}"; done   # общие виджеты не дублируем в night
 brew bundle dump --file=Brewfile --force
 echo "✦ проверяю на секреты..."
 if grep -nEi '(token|secret|api[_-]?key|password|passwd|bearer|ghp_|sk-[a-z0-9]{10,})' \

@@ -65,10 +65,6 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # AeroSpace is an i3-like tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
-# Enable Windows-like alt-tab
-cask "alt-tab"
-# Display management tool
-cask "betterdisplay"
 # Developer platform
 cask "dotnet-sdk"
 cask "font-jetbrains-mono-nerd-font"
@@ -90,10 +86,6 @@ cask "obsidian"
 cask "raycast"
 # Move and resize windows using keyboard shortcuts or snap areas
 cask "rectangle"
-# Screenshot measurement and annotation tool
-cask "shottr"
-# System monitor for the menu bar
-cask "stats"
 # Run commands and display their output on the desktop
 cask "ubersicht"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
