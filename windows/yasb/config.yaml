@@ -1,24 +1,23 @@
-# YASB 2.x config (stable from winget), sakura look. Colors live in styles.css.
+# YASB 2.x config (stable from winget), dark sakura look. Colors live in styles.css.
 watch_stylesheet: true
 watch_config: true
 update_check: true
 show_systray: true
 
 bars:
-  # floating "islands" menu bar on every screen, the vertical one included
+  # plain thin menu bar on every screen, the vertical one included
   menubar:
     enabled: true
     screens: ["**"]
-    style: "adaptive"
     alignment: { position: "top", align: "center" }
     blur_effect: { enabled: true, dark_mode: true, round_corners: false, border_color: "None" }
-    window_flags: { always_on_top: true, windows_app_bar: false, hide_on_fullscreen: true }
-    dimensions: { width: "100%", height: 38 }
-    padding: { top: 6, left: 16, bottom: 0, right: 16 }
+    window_flags: { always_on_top: true, windows_app_bar: true, hide_on_fullscreen: true }
+    dimensions: { width: "100%", height: 30 }
+    padding: { top: 0, left: 10, bottom: 0, right: 10 }
     widgets:
       left: ["power_menu", "glazewm_workspaces", "active_window"]
       center: []
-      right: ["media", "cpu", "memory", "volume", "wifi", "clock"]
+      right: ["cpu", "volume", "wifi", "clock"]
 
   # dock on the main screen only; it slides up when the pointer touches the bottom edge
   dock:
@@ -27,7 +26,7 @@ bars:
     alignment: { position: "bottom", align: "center" }
     blur_effect: { enabled: true, dark_mode: true, round_corners: true, round_corners_type: "normal", border_color: "None" }
     window_flags: { always_on_top: true, windows_app_bar: false, hide_on_fullscreen: true, auto_hide: true }
-    dimensions: { width: "auto", height: 64 }
+    dimensions: { width: "auto", height: 60 }
     padding: { top: 0, left: 0, bottom: 10, right: 0 }
     widgets:
       left: []
@@ -81,33 +80,12 @@ widgets:
       max_length_ellipsis: "..."
       monitor_exclusive: true
 
-  media:
-    type: "yasb.media_lite.MediaWidget"
-    options:
-      show_thumbnail: true
-      show_title: true
-      show_artist: true
-      scrolling_label: false
-      image_size: 24
-      thumbnail_corner_radius: 7
-      max_label_size: 24
-      tooltip: true
-      callbacks: { on_left: "toggle_media_menu", on_middle: "do_nothing", on_right: "do_nothing" }
-
   cpu:
     type: "yasb.cpu.CpuWidget"
     options:
       label: "<span></span> {info[percent][total]}%"
       label_alt: "<span></span> {info[freq][current]} MHz"
       update_interval: 3000
-      callbacks: { on_left: "toggle_label", on_right: "toggle_menu" }
-
-  memory:
-    type: "yasb.memory.MemoryWidget"
-    options:
-      label: "<span></span> {virtual_mem_percent}%"
-      label_alt: "<span></span> {virtual_mem_free} / {virtual_mem_total}"
-      update_interval: 5000
       callbacks: { on_left: "toggle_label", on_right: "toggle_menu" }
 
   volume:

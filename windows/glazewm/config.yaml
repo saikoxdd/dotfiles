@@ -46,11 +46,11 @@ gaps:
   scale_with_dpi: true
 
   # Gap between adjacent windows.
-  inner_gap: '14px'
+  inner_gap: '10px'
 
   # Gap between windows and the screen edge.
   outer_gap:
-    top: '52px'      # menu bar: 30 + 8 margin + 14 gap
+    top: '14px'      # the YASB bar reserves its own 30px (windows_app_bar)
     right: '14px'
     bottom: '14px'
     left: '14px'
@@ -62,7 +62,7 @@ window_effects:
     # ** Exclusive to Windows 11 due to API limitations.
     border:
       enabled: true
-      color: '#ffb3cb'
+      color: '#d98aa6'
 
     # Remove the title bar from the window's frame. Note that this can
     # cause rendering issues for some applications.
@@ -87,7 +87,7 @@ window_effects:
   other_windows:
     border:
       enabled: true
-      color: '#2a2150'
+      color: '#1a1530'
     hide_title_bar:
       enabled: false
     corner_style:
@@ -100,7 +100,8 @@ window_effects:
 window_behavior:
   # New windows are created in this state whenever possible.
   # Allowed values: 'tiling', 'floating'.
-  initial_state: 'tiling'
+  # Windows are free by default (like a normal desktop); press alt+t to tile the focused one.
+  initial_state: 'floating'
 
   # Sets the default options for when a new window is created. This also
   # changes the defaults for when the state change commands, like

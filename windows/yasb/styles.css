@@ -1,147 +1,131 @@
-/* saiko sakura: YASB 2.x stylesheet. Palette: indigo #120d2e, plum #1e1745, sakura #ffb3cb, cream #fff0f4, lavender #c7b3e0 */
+/* saiko dark sakura: YASB 2.x stylesheet. Palette: ink #0a0818, plum #1a1530, text #e9dff0, muted #8f84ad, sakura #d98aa6 */
 * {
     font-family: "JetBrainsMono NFP", "JetBrainsMono Nerd Font Propo", "JetBrainsMono NF", "Segoe UI";
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    color: #fff0f4;
+    color: #e9dff0;
 }
 
-/* dock: a rounded glass plate */
+/* menu bar: flat, almost black */
 .yasb-bar {
-    background-color: rgba(18, 13, 46, 0.80);
-    border: 1px solid rgba(255, 179, 203, 0.28);
-    border-radius: 20px;
-}
-
-/* menu bar: three floating islands with a thin sakura rail on top */
-.yasb-bar.adaptive {
-    background-color: rgba(18, 13, 46, 0.82);
+    background-color: rgba(10, 8, 24, 0.90);
     border: none;
-    -qproperty-railheight: 2;
-    -qproperty-islandradius: 16;
-    -qproperty-grouppadding: 10;
+    border-radius: 0px;
 }
 
 .widget .label {
-    color: #fff0f4;
+    color: #e9dff0;
 }
-.widget .icon,
 .widget .label span {
-    color: #ffb3cb;
+    color: #d98aa6;
 }
 
 .widget-container {
-    margin: 0 3px;
-    padding: 0 9px;
-    border-radius: 10px;
+    margin: 0 2px;
+    padding: 0 8px;
+    border-radius: 8px;
     background-color: transparent;
 }
 .widget-container:hover {
-    background-color: rgba(255, 179, 203, 0.16);
+    background-color: rgba(217, 138, 166, 0.14);
 }
 
-/* workspaces: small pills, the focused one is sakura */
-.glazewm-workspaces {
-    margin: 0;
-}
+/* workspaces: quiet numbers, the focused one has a sakura dot background */
 .glazewm-workspaces .ws-btn {
-    font-size: 13px;
-    min-width: 22px;
+    min-width: 18px;
     padding: 0 6px;
-    margin: 0 2px;
+    margin: 0 1px;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     background-color: transparent;
-    color: #8f7fb8;
+    color: #5f567c;
 }
 .glazewm-workspaces .ws-btn.populated {
-    color: #e7d3f0;
+    color: #b8abd0;
 }
 .glazewm-workspaces .ws-btn.active_empty,
 .glazewm-workspaces .ws-btn.active_populated {
-    background-color: rgba(255, 179, 203, 0.18);
-    color: #ffd1df;
+    background-color: rgba(217, 138, 166, 0.16);
+    color: #e9c3d1;
 }
 /* focused_* must come after active_* */
 .glazewm-workspaces .ws-btn.focused_empty,
 .glazewm-workspaces .ws-btn.focused_populated {
-    background-color: #ffb3cb;
-    color: #120d2e;
+    background-color: #d98aa6;
+    color: #0a0818;
 }
 .glazewm-workspaces .ws-btn:hover {
-    background-color: rgba(255, 179, 203, 0.28);
+    background-color: rgba(217, 138, 166, 0.28);
 }
 .glazewm-workspaces .offline-status {
-    color: #c7b3e0;
+    color: #8f84ad;
 }
 
 .active-window-widget .label {
-    color: #c7b3e0;
+    color: #8f84ad;
     font-weight: 500;
-}
-
-.clock-widget .label {
-    color: #fff0f4;
-}
-.clock-widget .label span {
-    color: #ffb3cb;
 }
 
 .power-menu-widget .label,
 .power-menu-widget .icon {
-    font-size: 16px;
-    color: #ffb3cb;
+    font-size: 15px;
+    color: #d98aa6;
 }
 
-/* dock: rounded icons, the focused app glows sakura */
+/* dock: a dark glass plate */
+.dock-bar,
+.yasb-bar.dock {
+    background-color: rgba(10, 8, 24, 0.88);
+}
+
 .launchpad-widget .widget-container {
-    background-color: #ffb3cb;
-    border-radius: 14px;
+    background-color: rgba(217, 138, 166, 0.20);
+    border-radius: 12px;
     padding: 0 14px;
 }
 .launchpad-widget .label,
 .launchpad-widget .label span {
-    color: #120d2e;
+    color: #e9c3d1;
     font-size: 20px;
 }
 
 .steam-widget .widget-container {
-    background-color: rgba(255, 255, 255, 0.07);
-    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
     padding: 0 14px;
 }
 .steam-widget .widget-container:hover {
-    background-color: rgba(255, 179, 203, 0.25);
+    background-color: rgba(217, 138, 166, 0.22);
 }
 .steam-widget .label,
 .steam-widget .label span {
-    color: #fff0f4;
+    color: #e9dff0;
     font-size: 20px;
 }
 
 .taskbar-widget .app-container {
-    margin: 0 4px;
-    padding: 0 10px;
+    margin: 0 3px;
+    padding: 0 9px;
     border: 1px solid transparent;
-    border-radius: 14px;
+    border-radius: 12px;
 }
 .taskbar-widget .app-container.foreground {
-    background-color: rgba(255, 179, 203, 0.18);
-    border: 1px solid rgba(255, 179, 203, 0.45);
+    background-color: rgba(217, 138, 166, 0.14);
+    border: 1px solid rgba(217, 138, 166, 0.35);
 }
 .taskbar-widget .app-container.running.minimized {
-    opacity: 0.5;
+    opacity: 0.45;
 }
 .taskbar-widget .app-container:hover {
-    background-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(255, 255, 255, 0.09);
 }
 .taskbar-widget .app-container .app-count {
-    background-color: rgba(255, 179, 203, 0.35);
-    color: #120d2e;
+    background-color: rgba(217, 138, 166, 0.40);
+    color: #0a0818;
     padding: 0 4px;
     border-radius: 6px;
 }
 /* flashing goes last so it is not overwritten */
 .taskbar-widget .app-container.flashing {
-    background-color: rgba(255, 107, 139, 0.45);
+    background-color: rgba(255, 107, 139, 0.40);
 }

@@ -44,7 +44,7 @@ cd ~/dotfiles && bash install.sh          # или: bash install.sh mono
 
 ### ✦ windows 11
 
-Одна тема, без переключения: японский аниме-закат (сакура, Фудзи, тории, луна). [GlazeWM](https://github.com/glzr-io/glazewm) вместо AeroSpace, [YASB](https://github.com/amnweb/yasb) как строка меню сверху (плавающие острова) и док снизу, розовые цвета Windows Terminal и Starship, обои и акцент системы. В PowerShell (лучше от администратора, тогда создастся точка восстановления):
+Одна тёмная тема, без переключения: японская сакура на закате (Фудзи, тории, луна). [GlazeWM](https://github.com/glzr-io/glazewm) вместо AeroSpace, но окна свободные, плитка включается на `Alt + t` для выбранного окна. [YASB](https://github.com/amnweb/yasb) даёт тонкую тёмную строку меню сверху и док снизу. Терминал и Starship в той же палитре. В PowerShell (лучше от администратора, тогда создастся точка восстановления):
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/saikoxdd/dotfiles/main/windows/install.ps1).TrimStart([char]0xFEFF)))
@@ -56,7 +56,7 @@ cd ~/dotfiles && bash install.sh          # или: bash install.sh mono
 - Питомец: пиксельный краб гуляет в правом нижнем углу главного экрана, клик по нему открывает Steam (`windows/pet/pet.ps1`). Кнопка Steam есть и в доке.
 - Два монитора: строка меню на обоих (в том числе на вертикальном), док только на основном. Обои парные: горизонтальные `wallpaper-land.png` и вертикальные `wallpaper-port.png`, выбираются по форме экрана.
 - Повторно наложить оформление: `& "$HOME\.saiko\windows\apply.ps1"`.
-- Горячие клавиши GlazeWM: `Alt + h/j/k/l` фокус, `Alt + 1..9` рабочие столы, `Alt + Enter` терминал.
+- Горячие клавиши GlazeWM: `Alt + t` плитка для окна, `Alt + Shift + Space` свободное окно, `Alt + h/j/k/l` фокус, `Alt + 1..9` рабочие столы, `Alt + Enter` терминал.
 - Скрипты написаны на Mac и на Windows не проверялись целиком.
 
 ### ✦ руками

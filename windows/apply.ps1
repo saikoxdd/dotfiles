@@ -49,11 +49,11 @@ public class SaikoWall {
 try { [void][SaikoWall]::PerMonitor($wpL, $wpP) }
 catch { [void][SaikoWall]::SystemParametersInfo(20, 0, $wpL, 3) }   # запасной путь: одна картинка на все экраны
 
-# --- тёмный режим и акцент системы (sakura pink #ffb3cb) ---
+# --- тёмный режим и акцент системы (приглушённый сакура #d98aa6) ---
 $personalize = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
 Set-ItemProperty $personalize -Name AppsUseLightTheme -Value 0 -Type DWord
 Set-ItemProperty $personalize -Name SystemUsesLightTheme -Value 0 -Type DWord
-$abgr = [BitConverter]::ToInt32([byte[]](0xFF, 0xB3, 0xCB, 0xFF), 0)   # DWORD 0xAABBGGRR для #ffb3cb
+$abgr = [BitConverter]::ToInt32([byte[]](0xFF, 0xA6, 0x8A, 0xD9), 0)   # DWORD 0xAABBGGRR для #d98aa6
 Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\DWM' -Name AccentColor -Value $abgr -Type DWord
 $accentKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent'
 if (-not (Test-Path $accentKey)) { New-Item $accentKey -Force | Out-Null }
@@ -72,7 +72,7 @@ $fragment = [ordered]@{
         name = 'saiko'; guid = '{b2f4a6c8-5e1d-4c7a-9a3e-2d6f8b1c0a47}'
         commandline = 'powershell.exe'; colorScheme = 'saiko'
         font = @{ face = 'JetBrainsMono Nerd Font'; size = 12 }; padding = '14'
-        opacity = 88; useAcrylic = $true
+        opacity = 92; useAcrylic = $true
     })
     schemes = @($scheme)
 }
