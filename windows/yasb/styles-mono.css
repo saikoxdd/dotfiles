@@ -1,0 +1,90 @@
+/* saiko mono: switched by theme.ps1 */
+* {
+    font-family: "Segoe UI";
+    font-size: 13px;
+    font-weight: 600;
+    color: #e6e6e6;
+}
+
+.yasb-bar {
+    background-color: rgba(14,14,14, 0.72);
+    border: 1px solid #3a3a3a;
+    border-radius: 12px;
+}
+
+.widget .label {
+    color: #e6e6e6;
+}
+
+.widget-container {
+    margin: 0 4px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background-color: transparent;
+}
+
+.widget-container:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.cpu-widget .label,
+.memory-widget .label,
+.volume-widget .label,
+.wifi-widget .label,
+.media-widget .label {
+    color: #8a8a8a;
+}
+
+.glazewm-workspaces .ws-btn {
+    font-size: 13px;
+    padding: 0 8px;
+    margin: 0 2px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #8a8a8a;
+}
+.glazewm-workspaces .ws-btn.populated {
+    color: #e6e6e6;
+}
+.glazewm-workspaces .ws-btn.active_empty,
+.glazewm-workspaces .ws-btn.active_populated {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+/* focused_* must come after active_* */
+.glazewm-workspaces .ws-btn.focused_empty,
+.glazewm-workspaces .ws-btn.focused_populated {
+    background-color: #d6d6d6;
+    color: #0e0e0e;
+}
+.glazewm-workspaces .ws-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.taskbar-widget .app-container {
+    margin: 0 4px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+}
+.taskbar-widget .app-container.foreground {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid #3a3a3a;
+}
+.taskbar-widget .app-container.running.minimized {
+    opacity: 0.5;
+}
+.taskbar-widget .app-container:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+.taskbar-widget .app-container.flashing {
+    background-color: rgba(255, 100, 100, 0.45);
+}
+
+.launchpad-widget .widget-container {
+    background-color: #d6d6d6;
+    border-radius: 12px;
+}
+.launchpad-widget .label {
+    color: #0e0e0e;
+}

@@ -1,0 +1,178 @@
+# YASB 2.x config (stable release from winget). The stylesheet is switched by theme.ps1.
+watch_stylesheet: true
+watch_config: true
+update_check: true
+show_systray: true
+
+bars:
+  # menu bar on every screen, the vertical one included
+  menubar:
+    enabled: true
+    screens: ["**"]
+    alignment: { position: "top", align: "center" }
+    blur_effect: { enabled: true, dark_mode: true, round_corners: true, round_corners_type: "normal", border_color: "None" }
+    window_flags: { always_on_top: true, windows_app_bar: false, hide_on_fullscreen: true }
+    dimensions: { width: "100%", height: 30 }
+    padding: { top: 8, left: 14, bottom: 0, right: 14 }
+    widgets:
+      left: ["power_menu", "glazewm_workspaces", "active_window"]
+      center: []
+      right: ["media", "cpu", "memory", "volume", "wifi", "clock"]
+
+  # dock on the main screen only; it slides out when the pointer touches the bottom edge
+  dock:
+    enabled: true
+    screens: ["primary"]
+    alignment: { position: "bottom", align: "center" }
+    blur_effect: { enabled: true, dark_mode: true, round_corners: true, round_corners_type: "normal", border_color: "None" }
+    window_flags: { always_on_top: true, windows_app_bar: false, hide_on_fullscreen: true, auto_hide: true }
+    dimensions: { width: "auto", height: 58 }
+    padding: { top: 0, left: 0, bottom: 8, right: 0 }
+    widgets:
+      left: []
+      center: ["launchpad", "taskbar"]
+      right: []
+
+widgets:
+  power_menu:
+    type: "yasb.power_menu.PowerMenuWidget"
+    options:
+      label: "✦"
+      uptime: true
+      show_user: true
+      menu_style: "popup"
+      popup:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "System"
+        alignment: "left"
+        direction: "down"
+        offset_top: 6
+        offset_left: 0
+      buttons:
+        lock: ["", "Lock"]
+        signout: ["", "Sign out"]
+        sleep: ["", "Sleep"]
+        restart: ["", "Restart"]
+        shutdown: ["", "Shut Down"]
+        cancel: ["", "Cancel"]
+
+  glazewm_workspaces:
+    type: "glazewm.workspaces.GlazewmWorkspacesWidget"
+    options:
+      offline_label: "GlazeWM offline"
+      hide_if_offline: false
+      monitor_exclusive: true
+      enable_scroll_switching: true
+
+  active_window:
+    type: "yasb.active_window.ActiveWindowWidget"
+    options:
+      label: "{win[title]}"
+      label_alt: "{win[process][name]}"
+      label_no_window: ""
+      label_icon: true
+      label_icon_size: 16
+      max_length: 44
+      max_length_ellipsis: "..."
+      monitor_exclusive: true
+
+  media:
+    type: "yasb.media_lite.MediaWidget"
+    options:
+      show_thumbnail: true
+      show_title: true
+      show_artist: true
+      scrolling_label: false
+      image_size: 22
+      thumbnail_corner_radius: 5
+      max_label_size: 24
+      tooltip: true
+      callbacks: { on_left: "toggle_media_menu", on_middle: "do_nothing", on_right: "do_nothing" }
+
+  cpu:
+    type: "yasb.cpu.CpuWidget"
+    options:
+      label: "CPU {info[percent][total]}%"
+      label_alt: "{info[freq][current]} MHz"
+      update_interval: 3000
+      callbacks: { on_left: "toggle_label", on_right: "toggle_menu" }
+
+  memory:
+    type: "yasb.memory.MemoryWidget"
+    options:
+      label: "RAM {virtual_mem_percent}%"
+      label_alt: "{virtual_mem_free} / {virtual_mem_total}"
+      update_interval: 5000
+      callbacks: { on_left: "toggle_label", on_right: "toggle_menu" }
+
+  volume:
+    type: "yasb.volume.VolumeWidget"
+    options:
+      label: "VOL {level}"
+      label_alt: "{level}"
+      audio_menu:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "system"
+        alignment: "right"
+        direction: "down"
+      callbacks: { on_left: "toggle_volume_menu", on_right: "toggle_mute" }
+
+  wifi:
+    type: "yasb.wifi.WifiWidget"
+    options:
+      label: "{wifi_name}"
+      label_alt: "{wifi_name} {wifi_strength}%"
+      ethernet_label: "Ethernet"
+      ethernet_label_alt: "{ip_addr}"
+      update_interval: 5000
+      callbacks: { on_left: "toggle_menu", on_middle: "exec cmd.exe /c start ms-settings:network", on_right: "toggle_label" }
+
+  clock:
+    type: "yasb.clock.ClockWidget"
+    options:
+      label: "{%a %d %b  %H:%M}"
+      label_alt: "{%A, %d %B %Y}"
+      update_interval: 5000
+      calendar:
+        blur: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "system"
+        alignment: "right"
+        direction: "down"
+        show_holidays: false
+        show_week_numbers: false
+      callbacks: { on_left: "toggle_calendar", on_right: "toggle_label" }
+
+  launchpad:
+    type: "yasb.launchpad.LaunchpadWidget"
+    options:
+      label: "Apps"
+      search_placeholder: "Search apps..."
+      app_icon_size: 48
+      window:
+        fullscreen: true
+        overlay_block: true
+      window_style:
+        enable_blur: true
+        round_corners: false
+        border_color: "None"
+      window_animation: { fade_in_duration: 120, fade_out_duration: 100 }
+      callbacks: { on_left: "toggle_launchpad" }
+
+  taskbar:
+    type: "yasb.taskbar.TaskbarWidget"
+    options:
+      icon_size: 30
+      tooltip: true
+      show_only_visible: false
+      strict_filtering: true
+      monitor_exclusive: false
+      grouping: { enabled: true, show_count: true }
+      animation: { enabled: true, duration: 200 }
+      title_label: { enabled: false }
+      callbacks: { on_left: "toggle_window", on_middle: "do_nothing", on_right: "context_menu" }

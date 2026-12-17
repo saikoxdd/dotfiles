@@ -42,6 +42,22 @@ cd ~/dotfiles && bash install.sh          # или: bash install.sh mono
 
 Конфиги ставятся симлинками, так что правки в `~/.config` сразу попадают в репо. Старые файлы сохраняются рядом как `*.bak.<время>`.
 
+### ✦ windows 11
+
+Те же темы night / calm / mono, но под Windows: [GlazeWM](https://github.com/glzr-io/glazewm) вместо AeroSpace, [YASB](https://github.com/amnweb/yasb) как строка меню сверху и док снизу, цвета Windows Terminal и Starship, обои и акцент системы. В PowerShell (лучше от администратора, тогда создастся точка восстановления):
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/saikoxdd/dotfiles/main/windows/install.ps1).TrimStart([char]0xFEFF))) -Theme mono
+```
+
+- `-DryRun` покажет, что будет сделано, ничего не меняя; `-KeepTaskbar` оставит системную панель задач на месте.
+- После установки в новом окне терминала работает `theme night|calm|mono|status`.
+- Ставит через winget: GlazeWM, YASB, Windows Terminal, Starship, JetBrainsMono Nerd Font. Включает `ExecutionPolicy RemoteSigned` для текущего пользователя, прописывает автозапуск GlazeWM и YASB, прячет системную панель задач.
+- Два монитора: строка меню на обоих (в том числе на вертикальном), док только на основном. Обои одни и те же в режиме Fill, на вертикальном обрежутся по краям.
+- Не перенесено: питомец Clawd, курсоры, виджеты Übersicht. Горячие клавиши GlazeWM: `Alt + h/j/k/l` фокус, `Alt + 1..9` рабочие столы, `Alt + Enter` терминал.
+- Ставится YASB 2.x из winget; конфиг `windows/yasb`, стили `styles-<тема>.css`.
+- Скрипты написаны на Mac и на Windows пока не запускались.
+
 ### ✦ руками
 
 - **курсор**: [Mousecape (Tahoe fork)](https://github.com/AdamWawrzynkowskiGF/Mousecape-TahoeSupport/releases) → File → Import Cape → `themes/night/night-68.cape` → Apply → Install Helper Tool
