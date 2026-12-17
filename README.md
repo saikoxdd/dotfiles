@@ -44,19 +44,20 @@ cd ~/dotfiles && bash install.sh          # или: bash install.sh mono
 
 ### ✦ windows 11
 
-Те же темы night / calm / mono, но под Windows: [GlazeWM](https://github.com/glzr-io/glazewm) вместо AeroSpace, [YASB](https://github.com/amnweb/yasb) как строка меню сверху и док снизу, цвета Windows Terminal и Starship, обои и акцент системы. В PowerShell (лучше от администратора, тогда создастся точка восстановления):
+Одна тема, без переключения: японский аниме-закат (сакура, Фудзи, тории, луна). [GlazeWM](https://github.com/glzr-io/glazewm) вместо AeroSpace, [YASB](https://github.com/amnweb/yasb) как строка меню сверху (плавающие острова) и док снизу, розовые цвета Windows Terminal и Starship, обои и акцент системы. В PowerShell (лучше от администратора, тогда создастся точка восстановления):
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/saikoxdd/dotfiles/main/windows/install.ps1).TrimStart([char]0xFEFF))) -Theme mono
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/saikoxdd/dotfiles/main/windows/install.ps1).TrimStart([char]0xFEFF)))
 ```
 
-- `-DryRun` покажет, что будет сделано, ничего не меняя; `-KeepTaskbar` оставит системную панель задач на месте.
-- После установки в новом окне терминала работает `theme night|calm|mono|status`.
-- Ставит через winget: GlazeWM, YASB, Windows Terminal, Starship, JetBrainsMono Nerd Font. Включает `ExecutionPolicy RemoteSigned` для текущего пользователя, прописывает автозапуск GlazeWM и YASB, прячет системную панель задач.
-- Два монитора: строка меню на обоих (в том числе на вертикальном), док только на основном. Обои парные в японском стиле (солнце, горы, тории, сакура): горизонтальные `wallpaper-win.png` и вертикальные `wallpaper-win-portrait.png`, `theme` выбирает файл для каждого экрана по его форме.
-- Не перенесено: питомец Clawd, курсоры, виджеты Übersicht. Горячие клавиши GlazeWM: `Alt + h/j/k/l` фокус, `Alt + 1..9` рабочие столы, `Alt + Enter` терминал.
-- Ставится YASB 2.x из winget; конфиг `windows/yasb`, стили `styles-<тема>.css`.
-- Скрипты написаны на Mac и на Windows пока не запускались.
+- `-DryRun` покажет, что будет сделано, ничего не меняя; `-KeepTaskbar` оставит системную панель задач; `-NoPet` не поставит питомца.
+- Перед установкой скрипт останавливает Wallpaper Engine и MyDockFinder и убирает их автозапуск (процессы, службы, ключи Run, ярлыки, задачи планировщика). Сами программы остаются установленными, что именно было отключено, пишется в `~\.saiko\disabled-autostart.txt`.
+- Ставит через winget: GlazeWM, YASB, Windows Terminal, Starship, JetBrainsMono Nerd Font. Включает `ExecutionPolicy RemoteSigned` для текущего пользователя, прописывает автозапуск GlazeWM, YASB и питомца, прячет системную панель задач.
+- Питомец: пиксельный краб гуляет в правом нижнем углу главного экрана, клик по нему открывает Steam (`windows/pet/pet.ps1`). Кнопка Steam есть и в доке.
+- Два монитора: строка меню на обоих (в том числе на вертикальном), док только на основном. Обои парные: горизонтальные `wallpaper-land.png` и вертикальные `wallpaper-port.png`, выбираются по форме экрана.
+- Повторно наложить оформление: `& "$HOME\.saiko\windows\apply.ps1"`.
+- Горячие клавиши GlazeWM: `Alt + h/j/k/l` фокус, `Alt + 1..9` рабочие столы, `Alt + Enter` терминал.
+- Скрипты написаны на Mac и на Windows не проверялись целиком.
 
 ### ✦ руками
 

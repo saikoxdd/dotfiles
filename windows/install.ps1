@@ -1,13 +1,14 @@
-﻿# install.ps1 - Windows 11 в стиле мака: GlazeWM + YASB + Windows Terminal + Starship + темы night/calm/mono
+﻿# install.ps1 - Windows 11 в японском аниме-стиле: GlazeWM + YASB + Windows Terminal + Starship + питомец.
 #
-#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/saikoxdd/dotfiles/main/windows/install.ps1).TrimStart([char]0xFEFF))) -Theme mono
+#   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/saikoxdd/dotfiles/main/windows/install.ps1).TrimStart([char]0xFEFF)))
 #
 #   -DryRun       показать, что будет сделано, ничего не меняя
 #   -KeepTaskbar  не прятать системную панель задач (по умолчанию она скрывается: её роль берёт док)
+#   -NoPet        не ставить питомца
 param(
-    [ValidateSet('night', 'calm', 'mono')][string]$Theme = 'mono',
     [switch]$DryRun,
-    [switch]$KeepTaskbar
+    [switch]$KeepTaskbar,
+    [switch]$NoPet
 )
 
 $ErrorActionPreference = 'Stop'
@@ -21,7 +22,7 @@ if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw 'Не на�
 
 # --- откуда брать файлы: из клона репозитория или скачать архив ---
 $Here = if ($PSScriptRoot) { Split-Path $PSScriptRoot -Parent } else { $null }
-if ($Here -and (Test-Path (Join-Path $Here 'themes'))) {
+if ($Here -and (Test-Path (Join-Path $Here 'windows'))) {
     $Src = $Here
 } else {
     Step 'скачиваю dotfiles'
@@ -53,7 +54,43 @@ $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdenti
 if ($admin) {
     Act 'Checkpoint-Computer saiko' { try { Checkpoint-Computer -Description 'saiko dotfiles' -RestorePointType MODIFY_SETTINGS } catch { Write-Warning "точка не создана: $($_.Exception.Message)" } }
 } else {
-    Write-Warning 'Запущено не от администратора - точку восстановления пропускаю (оформление можно откатить через theme и бэкапы *.bak.*).'
+    Write-Warning 'Запущено не от администратора - точку восстановления пропускаю (конфиги сохраняются рядом как *.bak.*).'
+}
+
+# --- Wallpaper Engine и MyDockFinder перебивают обои и док: останавливаем и убираем автозапуск (программы не удаляются) ---
+Step 'отключаю Wallpaper Engine и MyDockFinder'
+Act 'процессы, службы, автозапуск, задачи планировщика' {
+    $pat = 'wallpaper_engine|wallpaper(32|64)|webwallpaper|wallpaperservice|MyDockFinder|DockFinder'
+    $backup = Join-Path $Dest 'disabled-autostart.txt'
+    New-Item -ItemType Directory -Force $Dest | Out-Null
+    function Note($line) { Write-Host "    $line"; Add-Content $backup $line }
+    foreach ($p in Get-Process -ErrorAction SilentlyContinue) {
+        $path = try { $p.Path } catch { $null }
+        if ($p.ProcessName -match $pat -or ($path -and $path -match 'wallpaper_engine|MyDockFinder')) {
+            try { Stop-Process -Id $p.Id -Force; Note "остановлен процесс $($p.ProcessName)" } catch { }
+        }
+    }
+    foreach ($s in Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -match $pat -or $_.DisplayName -match 'Wallpaper Engine|MyDockFinder' }) {
+        try { Stop-Service $s.Name -Force -ErrorAction Stop; Set-Service $s.Name -StartupType Disabled; Note "отключена служба $($s.Name)" } catch { Write-Warning "служба $($s.Name): $($_.Exception.Message)" }
+    }
+    foreach ($key in 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Run') {
+        if (-not (Test-Path $key)) { continue }
+        $props = Get-ItemProperty $key
+        foreach ($n in $props.PSObject.Properties.Name | Where-Object { $_ -notmatch '^PS' }) {
+            if ($n -match 'Wallpaper|MyDockFinder|DockFinder' -or [string]$props.$n -match $pat) {
+                try { Remove-ItemProperty $key -Name $n -ErrorAction Stop; Note "убран автозапуск $n = $($props.$n)" } catch { Write-Warning "автозапуск ${n}: $($_.Exception.Message)" }
+            }
+        }
+    }
+    foreach ($folder in [Environment]::GetFolderPath('Startup'), [Environment]::GetFolderPath('CommonStartup')) {
+        if (-not (Test-Path $folder)) { continue }
+        foreach ($f in Get-ChildItem $folder -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'Wallpaper|MyDockFinder|DockFinder' }) {
+            try { Move-Item $f.FullName (Join-Path $Dest ($f.Name + '.disabled')) -Force; Note "убран ярлык автозапуска $($f.Name)" } catch { Write-Warning "ярлык $($f.Name): $($_.Exception.Message)" }
+        }
+    }
+    foreach ($t in Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -match 'Wallpaper|MyDockFinder|DockFinder' }) {
+        try { Disable-ScheduledTask -TaskName $t.TaskName -TaskPath $t.TaskPath -ErrorAction Stop | Out-Null; Note "отключена задача $($t.TaskName)" } catch { Write-Warning "задача $($t.TaskName): $($_.Exception.Message)" }
+    }
 }
 
 Step 'программы (winget)'
@@ -64,13 +101,7 @@ foreach ($id in 'glzr-io.glazewm', 'AmN.yasb', 'Microsoft.WindowsTerminal', 'Sta
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 
 Step 'файлы в ~\.saiko'
-Act "копирую обои и скрипты в $Dest" {
-    foreach ($t in 'night', 'calm', 'mono') {
-        New-Item -ItemType Directory -Force (Join-Path $Dest "themes\$t") | Out-Null
-        foreach ($f in 'wallpaper.png', 'wallpaper-win.png', 'wallpaper-win-portrait.png') {
-            Copy-Item (Join-Path $Src "themes\$t\$f") (Join-Path $Dest "themes\$t\$f") -Force
-        }
-    }
+Act "копирую скрипты и обои в $Dest" {
     if (Test-Path (Join-Path $Dest 'windows')) { Remove-Item (Join-Path $Dest 'windows') -Recurse -Force }
     Copy-Item (Join-Path $Src 'windows') (Join-Path $Dest 'windows') -Recurse -Force
 }
@@ -78,14 +109,12 @@ Act "копирую обои и скрипты в $Dest" {
 Step 'конфиги'
 Act 'GlazeWM -> ~\.glzr\glazewm\config.yaml' { Put-File (Join-Path $Dest 'windows\glazewm\config.yaml') (Join-Path $HOME '.glzr\glazewm\config.yaml') }
 Act 'YASB -> ~\.config\yasb\config.yaml' { Put-File (Join-Path $Dest 'windows\yasb\config.yaml') (Join-Path $HOME '.config\yasb\config.yaml') }
-Act 'Starship -> ~\.config\starship.toml' { Put-File (Join-Path $Dest "windows\starship\starship-$Theme.toml") (Join-Path $HOME '.config\starship.toml') }
 
-Step 'PowerShell: команда theme и Starship'
+Step 'PowerShell: Starship'
 Act 'профиль PowerShell 5 и 7, ExecutionPolicy RemoteSigned для текущего пользователя' {
     try { Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force } catch { Write-Warning "ExecutionPolicy не изменена: $($_.Exception.Message)" }
     $block = @'
 # >>> saiko
-function theme { & "$HOME\.saiko\windows\theme.ps1" @args }
 if (Get-Command starship -ErrorAction SilentlyContinue) { Invoke-Expression (&starship init powershell) }
 # <<< saiko
 '@
@@ -93,12 +122,14 @@ if (Get-Command starship -ErrorAction SilentlyContinue) { Invoke-Expression (&st
     foreach ($p in (Join-Path $docs 'WindowsPowerShell\Microsoft.PowerShell_profile.ps1'), (Join-Path $docs 'PowerShell\Microsoft.PowerShell_profile.ps1')) {
         New-Item -ItemType Directory -Force (Split-Path $p) | Out-Null
         $old = if (Test-Path $p) { Get-Content $p -Raw } else { '' }
-        if ($old -notmatch '# >>> saiko') { Add-Content $p ("`n" + $block) }
+        if ($null -eq $old) { $old = '' }
+        $clean = [regex]::Replace($old, '(?s)\r?\n?# >>> saiko.*?# <<< saiko\r?\n?', '')   # старый блок (с командой theme) заменяется новым
+        Set-Content $p ($clean.TrimEnd() + "`r`n`r`n" + $block + "`r`n")
     }
 }
 
-Step "тема $Theme"
-Act 'обои, цвета Windows, YASB, GlazeWM, терминал' { & (Join-Path $Dest 'windows\theme.ps1') $Theme }
+Step 'оформление'
+Act 'обои на каждый монитор, цвета Windows, YASB, терминал' { & (Join-Path $Dest 'windows\apply.ps1') }
 Act 'профиль saiko - по умолчанию в Windows Terminal' {
     $wt = Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json'
     if (Test-Path $wt) {
@@ -109,15 +140,24 @@ Act 'профиль saiko - по умолчанию в Windows Terminal' {
 }
 
 Step 'автозапуск и запуск'
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 Act 'YASB: автозапуск и старт' {
     if (Get-Command yasbc -ErrorAction SilentlyContinue) { & yasbc enable-autostart; & yasbc start } else { Write-Warning 'yasbc не найден - открой YASB из меню Пуск и включи автозапуск в трее.' }
 }
 Act 'GlazeWM: автозапуск и старт' {
     $gw = (Get-Command glazewm -ErrorAction SilentlyContinue).Source
     if ($gw) {
-        Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name GlazeWM -Value "`"$gw`" start"
+        Set-ItemProperty $run -Name GlazeWM -Value "`"$gw`" start"
         Start-Process $gw -ArgumentList 'start'
     } else { Write-Warning 'glazewm не найден - запусти его из меню Пуск, потом ПКМ по значку в трее -> Run on system startup.' }
+}
+if (-not $NoPet) {
+    Act 'питомец: автозапуск и старт (клик открывает Steam)' {
+        $pet = Join-Path $Dest 'windows\pet\pet.ps1'
+        $cmd = "powershell.exe -NoProfile -WindowStyle Hidden -STA -ExecutionPolicy Bypass -File `"$pet`""
+        Set-ItemProperty $run -Name SaikoPet -Value $cmd
+        Start-Process powershell.exe -ArgumentList '-NoProfile', '-WindowStyle', 'Hidden', '-STA', '-ExecutionPolicy', 'Bypass', '-File', "`"$pet`""
+    }
 }
 if (-not $KeepTaskbar) {
     Act 'системная панель задач: автоскрытие (док из YASB заменяет её)' {
@@ -131,4 +171,4 @@ if (-not $KeepTaskbar) {
     }
 }
 
-Write-Host "`n✦ готово. Смена темы: theme night | calm | mono (открой новое окно терминала)" -ForegroundColor Magenta
+Write-Host "`n✦ готово. Повторить оформление: & `"$HOME\.saiko\windows\apply.ps1`"" -ForegroundColor Magenta

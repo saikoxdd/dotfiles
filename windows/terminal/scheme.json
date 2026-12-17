@@ -1,0 +1,23 @@
+{
+  "name": "saiko",
+  "background": "#120d2e",
+  "foreground": "#fff0f4",
+  "cursorColor": "#ffb3cb",
+  "selectionBackground": "#3b2f6e",
+  "black": "#1e1745",
+  "brightBlack": "#4a3f73",
+  "red": "#ff6b8b",
+  "brightRed": "#ff8fa8",
+  "green": "#9be3b0",
+  "brightGreen": "#b9f0c8",
+  "yellow": "#ffd89a",
+  "brightYellow": "#ffe6b8",
+  "blue": "#9aa8ff",
+  "brightBlue": "#b5c0ff",
+  "purple": "#e0a8ff",
+  "brightPurple": "#efc7ff",
+  "cyan": "#8fe3e8",
+  "brightCyan": "#b0f0f3",
+  "white": "#e8dcf5",
+  "brightWhite": "#ffffff"
+}

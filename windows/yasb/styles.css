@@ -1,0 +1,147 @@
+/* saiko sakura: YASB 2.x stylesheet. Palette: indigo #120d2e, plum #1e1745, sakura #ffb3cb, cream #fff0f4, lavender #c7b3e0 */
+* {
+    font-family: "JetBrainsMono NFP", "JetBrainsMono Nerd Font Propo", "JetBrainsMono NF", "Segoe UI";
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff0f4;
+}
+
+/* dock: a rounded glass plate */
+.yasb-bar {
+    background-color: rgba(18, 13, 46, 0.80);
+    border: 1px solid rgba(255, 179, 203, 0.28);
+    border-radius: 20px;
+}
+
+/* menu bar: three floating islands with a thin sakura rail on top */
+.yasb-bar.adaptive {
+    background-color: rgba(18, 13, 46, 0.82);
+    border: none;
+    -qproperty-railheight: 2;
+    -qproperty-islandradius: 16;
+    -qproperty-grouppadding: 10;
+}
+
+.widget .label {
+    color: #fff0f4;
+}
+.widget .icon,
+.widget .label span {
+    color: #ffb3cb;
+}
+
+.widget-container {
+    margin: 0 3px;
+    padding: 0 9px;
+    border-radius: 10px;
+    background-color: transparent;
+}
+.widget-container:hover {
+    background-color: rgba(255, 179, 203, 0.16);
+}
+
+/* workspaces: small pills, the focused one is sakura */
+.glazewm-workspaces {
+    margin: 0;
+}
+.glazewm-workspaces .ws-btn {
+    font-size: 13px;
+    min-width: 22px;
+    padding: 0 6px;
+    margin: 0 2px;
+    border: none;
+    border-radius: 10px;
+    background-color: transparent;
+    color: #8f7fb8;
+}
+.glazewm-workspaces .ws-btn.populated {
+    color: #e7d3f0;
+}
+.glazewm-workspaces .ws-btn.active_empty,
+.glazewm-workspaces .ws-btn.active_populated {
+    background-color: rgba(255, 179, 203, 0.18);
+    color: #ffd1df;
+}
+/* focused_* must come after active_* */
+.glazewm-workspaces .ws-btn.focused_empty,
+.glazewm-workspaces .ws-btn.focused_populated {
+    background-color: #ffb3cb;
+    color: #120d2e;
+}
+.glazewm-workspaces .ws-btn:hover {
+    background-color: rgba(255, 179, 203, 0.28);
+}
+.glazewm-workspaces .offline-status {
+    color: #c7b3e0;
+}
+
+.active-window-widget .label {
+    color: #c7b3e0;
+    font-weight: 500;
+}
+
+.clock-widget .label {
+    color: #fff0f4;
+}
+.clock-widget .label span {
+    color: #ffb3cb;
+}
+
+.power-menu-widget .label,
+.power-menu-widget .icon {
+    font-size: 16px;
+    color: #ffb3cb;
+}
+
+/* dock: rounded icons, the focused app glows sakura */
+.launchpad-widget .widget-container {
+    background-color: #ffb3cb;
+    border-radius: 14px;
+    padding: 0 14px;
+}
+.launchpad-widget .label,
+.launchpad-widget .label span {
+    color: #120d2e;
+    font-size: 20px;
+}
+
+.steam-widget .widget-container {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 0 14px;
+}
+.steam-widget .widget-container:hover {
+    background-color: rgba(255, 179, 203, 0.25);
+}
+.steam-widget .label,
+.steam-widget .label span {
+    color: #fff0f4;
+    font-size: 20px;
+}
+
+.taskbar-widget .app-container {
+    margin: 0 4px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+}
+.taskbar-widget .app-container.foreground {
+    background-color: rgba(255, 179, 203, 0.18);
+    border: 1px solid rgba(255, 179, 203, 0.45);
+}
+.taskbar-widget .app-container.running.minimized {
+    opacity: 0.5;
+}
+.taskbar-widget .app-container:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+.taskbar-widget .app-container .app-count {
+    background-color: rgba(255, 179, 203, 0.35);
+    color: #120d2e;
+    padding: 0 4px;
+    border-radius: 6px;
+}
+/* flashing goes last so it is not overwritten */
+.taskbar-widget .app-container.flashing {
+    background-color: rgba(255, 107, 139, 0.45);
+}

@@ -1,4 +1,4 @@
-# GlazeWM config, based on the upstream sample. Colors of borders are switched by theme.ps1.
+# GlazeWM config, based on the upstream sample. Border colors are sakura pink.
 general:
   # Commands to run when the WM has started. This is useful for running a
   # script or launching another application.
@@ -62,7 +62,7 @@ window_effects:
     # ** Exclusive to Windows 11 due to API limitations.
     border:
       enabled: true
-      color: '#d6d6d6' # saiko-focus
+      color: '#ffb3cb'
 
     # Remove the title bar from the window's frame. Note that this can
     # cause rendering issues for some applications.
@@ -87,7 +87,7 @@ window_effects:
   other_windows:
     border:
       enabled: true
-      color: '#2a2a2a' # saiko-other
+      color: '#2a2150'
     hide_title_bar:
       enabled: false
     corner_style:
@@ -137,6 +137,8 @@ window_rules:
     match:
       # Ignores the YASB bars.
       - window_process: { equals: 'yasb' }
+      # the desktop pet
+      - window_title: { equals: 'saiko-pet' }
 
       # Ignores picture-in-picture windows for browsers.
       - window_title: { regex: '[Pp]icture.in.[Pp]icture' }

@@ -1,36 +1,37 @@
-# YASB 2.x config (stable release from winget). The stylesheet is switched by theme.ps1.
+# YASB 2.x config (stable from winget), sakura look. Colors live in styles.css.
 watch_stylesheet: true
 watch_config: true
 update_check: true
 show_systray: true
 
 bars:
-  # menu bar on every screen, the vertical one included
+  # floating "islands" menu bar on every screen, the vertical one included
   menubar:
     enabled: true
     screens: ["**"]
+    style: "adaptive"
     alignment: { position: "top", align: "center" }
-    blur_effect: { enabled: true, dark_mode: true, round_corners: true, round_corners_type: "normal", border_color: "None" }
+    blur_effect: { enabled: true, dark_mode: true, round_corners: false, border_color: "None" }
     window_flags: { always_on_top: true, windows_app_bar: false, hide_on_fullscreen: true }
-    dimensions: { width: "100%", height: 30 }
-    padding: { top: 8, left: 14, bottom: 0, right: 14 }
+    dimensions: { width: "100%", height: 38 }
+    padding: { top: 6, left: 16, bottom: 0, right: 16 }
     widgets:
       left: ["power_menu", "glazewm_workspaces", "active_window"]
       center: []
       right: ["media", "cpu", "memory", "volume", "wifi", "clock"]
 
-  # dock on the main screen only; it slides out when the pointer touches the bottom edge
+  # dock on the main screen only; it slides up when the pointer touches the bottom edge
   dock:
     enabled: true
     screens: ["primary"]
     alignment: { position: "bottom", align: "center" }
     blur_effect: { enabled: true, dark_mode: true, round_corners: true, round_corners_type: "normal", border_color: "None" }
     window_flags: { always_on_top: true, windows_app_bar: false, hide_on_fullscreen: true, auto_hide: true }
-    dimensions: { width: "auto", height: 58 }
-    padding: { top: 0, left: 0, bottom: 8, right: 0 }
+    dimensions: { width: "auto", height: 64 }
+    padding: { top: 0, left: 0, bottom: 10, right: 0 }
     widgets:
       left: []
-      center: ["launchpad", "taskbar"]
+      center: ["launchpad", "steam", "taskbar"]
       right: []
 
 widgets:
@@ -51,11 +52,11 @@ widgets:
         offset_top: 6
         offset_left: 0
       buttons:
-        lock: ["", "Lock"]
-        signout: ["", "Sign out"]
-        sleep: ["", "Sleep"]
-        restart: ["", "Restart"]
-        shutdown: ["", "Shut Down"]
+        lock: ["", "Lock"]
+        signout: ["󰍃", "Sign out"]
+        sleep: ["⏾", "Sleep"]
+        restart: ["", "Restart"]
+        shutdown: ["", "Shut Down"]
         cancel: ["", "Cancel"]
 
   glazewm_workspaces:
@@ -65,6 +66,8 @@ widgets:
       hide_if_offline: false
       monitor_exclusive: true
       enable_scroll_switching: true
+      populated_label: "{name}"
+      empty_label: "{name}"
 
   active_window:
     type: "yasb.active_window.ActiveWindowWidget"
@@ -85,8 +88,8 @@ widgets:
       show_title: true
       show_artist: true
       scrolling_label: false
-      image_size: 22
-      thumbnail_corner_radius: 5
+      image_size: 24
+      thumbnail_corner_radius: 7
       max_label_size: 24
       tooltip: true
       callbacks: { on_left: "toggle_media_menu", on_middle: "do_nothing", on_right: "do_nothing" }
@@ -94,24 +97,30 @@ widgets:
   cpu:
     type: "yasb.cpu.CpuWidget"
     options:
-      label: "CPU {info[percent][total]}%"
-      label_alt: "{info[freq][current]} MHz"
+      label: "<span></span> {info[percent][total]}%"
+      label_alt: "<span></span> {info[freq][current]} MHz"
       update_interval: 3000
       callbacks: { on_left: "toggle_label", on_right: "toggle_menu" }
 
   memory:
     type: "yasb.memory.MemoryWidget"
     options:
-      label: "RAM {virtual_mem_percent}%"
-      label_alt: "{virtual_mem_free} / {virtual_mem_total}"
+      label: "<span></span> {virtual_mem_percent}%"
+      label_alt: "<span></span> {virtual_mem_free} / {virtual_mem_total}"
       update_interval: 5000
       callbacks: { on_left: "toggle_label", on_right: "toggle_menu" }
 
   volume:
     type: "yasb.volume.VolumeWidget"
     options:
-      label: "VOL {level}"
+      label: "<span>{icon}</span> {level}"
       label_alt: "{level}"
+      icons:
+        "muted": ""
+        "10": ""
+        "30": ""
+        "60": ""
+        "100": ""
       audio_menu:
         blur: true
         round_corners: true
@@ -124,18 +133,20 @@ widgets:
   wifi:
     type: "yasb.wifi.WifiWidget"
     options:
-      label: "{wifi_name}"
-      label_alt: "{wifi_name} {wifi_strength}%"
-      ethernet_label: "Ethernet"
-      ethernet_label_alt: "{ip_addr}"
+      label: "<span>{wifi_icon}</span>"
+      label_alt: "<span>{wifi_icon}</span> {wifi_name} {wifi_strength}%"
+      ethernet_label: "<span>{wifi_icon}</span>"
+      ethernet_label_alt: "<span>{wifi_icon}</span> {ip_addr}"
+      ethernet_icon: ""
+      wifi_icons: ["󰤮", "󰤟", "󰤢", "󰤥", "󰤨"]
       update_interval: 5000
       callbacks: { on_left: "toggle_menu", on_middle: "exec cmd.exe /c start ms-settings:network", on_right: "toggle_label" }
 
   clock:
     type: "yasb.clock.ClockWidget"
     options:
-      label: "{%a %d %b  %H:%M}"
-      label_alt: "{%A, %d %B %Y}"
+      label: "<span></span> {%a %d %b  %H:%M}"
+      label_alt: "<span></span> {%A, %d %B %Y}"
       update_interval: 5000
       calendar:
         blur: true
@@ -151,7 +162,7 @@ widgets:
   launchpad:
     type: "yasb.launchpad.LaunchpadWidget"
     options:
-      label: "Apps"
+      label: "<span>󱓞</span>"
       search_placeholder: "Search apps..."
       app_icon_size: 48
       window:
@@ -163,6 +174,14 @@ widgets:
         border_color: "None"
       window_animation: { fade_in_duration: 120, fade_out_duration: 100 }
       callbacks: { on_left: "toggle_launchpad" }
+
+  steam:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "<span></span>"
+      class_name: "steam-widget"
+      tooltip: false
+      callbacks: { on_left: "exec cmd.exe /c start steam://open/main", on_middle: "do_nothing", on_right: "do_nothing" }
 
   taskbar:
     type: "yasb.taskbar.TaskbarWidget"
