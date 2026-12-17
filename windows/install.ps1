@@ -67,7 +67,9 @@ Step 'файлы в ~\.saiko'
 Act "копирую обои и скрипты в $Dest" {
     foreach ($t in 'night', 'calm', 'mono') {
         New-Item -ItemType Directory -Force (Join-Path $Dest "themes\$t") | Out-Null
-        Copy-Item (Join-Path $Src "themes\$t\wallpaper.png") (Join-Path $Dest "themes\$t\wallpaper.png") -Force
+        foreach ($f in 'wallpaper.png', 'wallpaper-win.png', 'wallpaper-win-portrait.png') {
+            Copy-Item (Join-Path $Src "themes\$t\$f") (Join-Path $Dest "themes\$t\$f") -Force
+        }
     }
     if (Test-Path (Join-Path $Dest 'windows')) { Remove-Item (Join-Path $Dest 'windows') -Recurse -Force }
     Copy-Item (Join-Path $Src 'windows') (Join-Path $Dest 'windows') -Recurse -Force

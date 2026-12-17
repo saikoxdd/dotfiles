@@ -17,25 +17,53 @@ function Edit-Text($path, $pattern, $replacement) {
 $Accent = @{ night = 'c4b5fd'; calm = 'e8b76a'; mono = 'd6d6d6' }   # акцент и рамка активного окна
 $Other  = @{ night = '3b2f63'; calm = '24343a'; mono = '2a2a2a' }   # рамка остальных окон
 
-# --- обои: один файл на все мониторы, режим Fill (на вертикальном обрежется по краям) ---
-$wpSrc = Join-Path $Root "themes\$Theme\wallpaper.png"
-if (Test-Path $wpSrc) {
+# --- обои: для каждого монитора свой файл - горизонтальный или вертикальный (по форме экрана) ---
+$land = Join-Path $Root "themes\$Theme\wallpaper-win.png"
+$port = Join-Path $Root "themes\$Theme\wallpaper-win-portrait.png"
+if (-not (Test-Path $land)) { $land = Join-Path $Root "themes\$Theme\wallpaper.png" }
+if (-not (Test-Path $port)) { $port = $land }
+if (Test-Path $land) {
     $dir = Join-Path $HOME 'Pictures\Wallpapers'
     New-Item -ItemType Directory -Force $dir | Out-Null
-    $wp = Join-Path $dir "saiko-$Theme.png"
-    Copy-Item $wpSrc $wp -Force
+    $wpL = Join-Path $dir "saiko-$Theme-land.png"; $wpP = Join-Path $dir "saiko-$Theme-port.png"
+    Copy-Item $land $wpL -Force; Copy-Item $port $wpP -Force
     Set-ItemProperty 'HKCU:\Control Panel\Desktop' -Name WallpaperStyle -Value '10'
     Set-ItemProperty 'HKCU:\Control Panel\Desktop' -Name TileWallpaper -Value '0'
     if (-not ('SaikoWall' -as [type])) {
         Add-Type -TypeDefinition @'
+using System;
 using System.Runtime.InteropServices;
+[StructLayout(LayoutKind.Sequential)] public struct SaikoRect { public int L, T, R, B; }
+[ComImport, Guid("B92B56A9-8B55-4E14-9A89-0199BBB6F93B"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IDesktopWallpaper {
+    void SetWallpaper([MarshalAs(UnmanagedType.LPWStr)] string monitorId, [MarshalAs(UnmanagedType.LPWStr)] string wallpaper);
+    [return: MarshalAs(UnmanagedType.LPWStr)] string GetWallpaper([MarshalAs(UnmanagedType.LPWStr)] string monitorId);
+    [return: MarshalAs(UnmanagedType.LPWStr)] string GetMonitorDevicePathAt(uint index);
+    uint GetMonitorDevicePathCount();
+    SaikoRect GetMonitorRECT([MarshalAs(UnmanagedType.LPWStr)] string monitorId);
+    void SetBackgroundColor(uint color);
+    uint GetBackgroundColor();
+    void SetPosition(int position);
+}
 public class SaikoWall {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     public static extern int SystemParametersInfo(int action, int param, string value, int flags);
+    public static int PerMonitor(string land, string port) {
+        var dw = (IDesktopWallpaper)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("C2CF3110-460E-4fc1-B9D0-8A1C0C9CC4BD")));
+        uint n = dw.GetMonitorDevicePathCount();
+        for (uint i = 0; i < n; i++) {
+            string id = dw.GetMonitorDevicePathAt(i);
+            SaikoRect r = dw.GetMonitorRECT(id);
+            dw.SetWallpaper(id, (r.B - r.T) > (r.R - r.L) ? port : land);
+        }
+        dw.SetPosition(4);   // Fill
+        return (int)n;
+    }
 }
 '@
     }
-    [void][SaikoWall]::SystemParametersInfo(20, 0, $wp, 3)   # SPI_SETDESKWALLPAPER, сохранить и разослать
+    try { [void][SaikoWall]::PerMonitor($wpL, $wpP) }
+    catch { [void][SaikoWall]::SystemParametersInfo(20, 0, $wpL, 3) }   # запасной путь: одна картинка на все экраны
 }
 
 # --- тёмный режим и акцент системы ---
